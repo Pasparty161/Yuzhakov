@@ -1,0 +1,464 @@
+/* style.css - Полная версия с работающей кнопкой сюрприза */
+
+/* Общие стили и сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    background: linear-gradient(135deg, #fce4e4 0%, #f8d7e8 50%, #ffe4e1 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px;
+    position: relative;
+}
+
+/* Декоративные цветы на фоне */
+body::before {
+    content: "🌸🌷🌹🌺";
+    font-size: 40px;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    opacity: 0.15;
+    transform: rotate(-10deg);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+body::after {
+    content: "🌼🌻🌺🌸";
+    font-size: 40px;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0.15;
+    transform: rotate(10deg);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Стили для header */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px 40px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 60px 60px 30px 30px;
+    box-shadow: 0 15px 30px rgba(255, 140, 200, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    max-width: 800px;
+    width: 100%;
+}
+
+header h1 {
+    font-size: 4rem;
+    color: #c44b7c;
+    text-shadow: 3px 3px 0 #ffe2f0, 5px 5px 0 rgba(255, 192, 203, 0.5);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 3px 3px 0 #ffe2f0, 5px 5px 0 rgba(255, 192, 203, 0.5); }
+    to { text-shadow: 5px 5px 0 #ffe2f0, 8px 8px 0 rgba(255, 140, 200, 0.5); }
+}
+
+header p {
+    font-size: 1.8rem;
+    color: #a1557a;
+    font-style: italic;
+    font-weight: 300;
+    border-top: 2px dashed #e8a2b6;
+    border-bottom: 2px dashed #e8a2b6;
+    padding: 15px 0;
+    display: inline-block;
+}
+
+/* Стили для галереи (изображения) */
+.gallery {
+    margin: 30px 0 50px;
+    max-width: 700px;
+    width: 100%;
+    position: relative;
+}
+
+.gallery::before {
+    content: "✧ ✦ ✧";
+    font-size: 30px;
+    color: #d988b9;
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 0 20px;
+    border-radius: 30px;
+    letter-spacing: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    height: auto;
+    max-width: 700px;
+    border-radius: 50px 50px 30px 30px;
+    box-shadow: 0 25px 40px rgba(190, 90, 140, 0.3);
+    border: 8px solid white;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: block;
+}
+
+.gallery img:hover {
+    transform: scale(1.02) translateY(-5px);
+    box-shadow: 0 30px 50px rgba(200, 100, 150, 0.4);
+    border-color: #ffe2f0;
+}
+
+/* Стили для секции с карточками */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin: 40px 0 30px;
+    max-width: 1000px;
+    width: 100%;
+}
+
+/* Стили для каждой карточки */
+.card {
+    flex: 1 1 250px;
+    max-width: 300px;
+    background: white;
+    border-radius: 50px 50px 30px 30px;
+    padding: 35px 25px 30px;
+    box-shadow: 0 20px 35px rgba(200, 120, 160, 0.25);
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 3px solid #fff;
+    position: relative;
+    backdrop-filter: blur(5px);
+    background: rgba(255, 250, 250, 0.9);
+}
+
+/* Украшения для карточек */
+.card::before {
+    content: "🌸";
+    font-size: 40px;
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    transform: rotate(-15deg);
+    opacity: 0.8;
+    filter: drop-shadow(2px 4px 6px pink);
+}
+
+.card::after {
+    content: "🌷";
+    font-size: 35px;
+    position: absolute;
+    bottom: -15px;
+    right: -10px;
+    transform: rotate(15deg);
+    opacity: 0.8;
+    filter: drop-shadow(2px 4px 6px pink);
+}
+
+/* Второй слой украшений (разные для разных карточек) */
+.card:first-child::before {
+    content: "🌹";
+}
+
+.card:first-child::after {
+    content: "🌺";
+}
+
+.card:last-child::before {
+    content: "🌼";
+}
+
+.card:last-child::after {
+    content: "🌻";
+}
+
+.card:hover {
+    transform: translateY(-15px) rotate(1deg);
+    box-shadow: 0 30px 45px rgba(190, 90, 140, 0.35);
+    border-color: #ffd9e8;
+    background: white;
+}
+
+.card h3 {
+    font-size: 2.2rem;
+    color: #b3456b;
+    margin-bottom: 15px;
+    font-weight: 700;
+    border-bottom: 3px dotted #fbb0c0;
+    padding-bottom: 12px;
+    position: relative;
+    display: inline-block;
+}
+
+.card h3::before {
+    content: "❤️";
+    font-size: 1.5rem;
+    position: absolute;
+    left: -30px;
+    top: 5px;
+    opacity: 0.8;
+}
+
+.card h3::after {
+    content: "❤️";
+    font-size: 1.5rem;
+    position: absolute;
+    right: -30px;
+    top: 5px;
+    opacity: 0.8;
+}
+
+.card p {
+    font-size: 1.4rem;
+    color: #8f5a6e;
+    line-height: 1.6;
+    font-weight: 400;
+    margin: 20px 0 5px;
+    padding: 0 10px;
+    word-break: break-word;
+}
+
+/* ========== КНОПКА С СЮРПРИЗОМ ========== */
+/* Стили для секции с сюрпризом */
+.surprise-section {
+    text-align: center;
+    margin: 50px 0 30px;
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Стили для кнопки */
+.surprise-btn {
+    background: linear-gradient(45deg, #ff9a9e, #fad0c4, #fad0c4, #ff9a9e);
+    background-size: 300% 300%;
+    border: none;
+    border-radius: 50px;
+    padding: 18px 45px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #6b3e3e;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
+    border: 3px solid white;
+    transition: all 0.3s ease;
+    animation: gradientBG 3s ease infinite;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.surprise-btn:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 20px 35px rgba(255, 20, 147, 0.5);
+    border-color: #ffe4f0;
+}
+
+.surprise-btn:active {
+    transform: scale(0.95) translateY(0);
+}
+
+/* Стили для скрытого сообщения */
+.surprise-message {
+    background: white;
+    border-radius: 40px;
+    padding: 35px 30px;
+    margin-top: 30px;
+    box-shadow: 0 20px 40px rgba(255, 140, 200, 0.3);
+    border: 4px dashed #ffb7c5;
+    animation: fadeIn 0.5s ease;
+    position: relative;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.surprise-message::before {
+    content: "🎉 ✨ 🎊";
+    font-size: 40px;
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 0 20px;
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+.surprise-message h2 {
+    font-size: 2.5rem;
+    color: #c44b7c;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 #ffe0f0;
+}
+
+.surprise-message p {
+    font-size: 1.4rem;
+    color: #8f5a6e;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.surprise-message p:last-child {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #d45d8a;
+    margin-top: 20px;
+    border-top: 2px dotted #ffc0cb;
+    padding-top: 20px;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Стили для конфетти */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+    
+    header {
+        padding: 20px 15px;
+    }
+    
+    header h1 {
+        font-size: 2.8rem;
+    }
+    
+    header p {
+        font-size: 1.3rem;
+    }
+    
+    .gallery img {
+        border-radius: 30px 30px 20px 20px;
+        border-width: 5px;
+    }
+    
+    .cards {
+        gap: 25px;
+    }
+    
+    .card {
+        max-width: 280px;
+        padding: 30px 15px 25px;
+    }
+    
+    .card h3 {
+        font-size: 1.8rem;
+    }
+    
+    .card h3::before,
+    .card h3::after {
+        font-size: 1.2rem;
+        left: -20px;
+        right: -20px;
+    }
+    
+    .card p {
+        font-size: 1.2rem;
+    }
+    
+    body::before, body::after {
+        font-size: 25px;
+        opacity: 0.1;
+    }
+    
+    .surprise-btn {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+    }
+    
+    .surprise-message {
+        padding: 25px 20px;
+    }
+    
+    .surprise-message h2 {
+        font-size: 2rem;
+    }
+    
+    .surprise-message p {
+        font-size: 1.2rem;
+    }
+}
+
+/* Дополнительные весенние штрихи */
+@media (min-width: 1200px) {
+    body {
+        background: linear-gradient(145deg, #fce9e9, #fad8e6, #fff0ed);
+    }
+    
+    .cards {
+        gap: 60px;
+    }
+}
+
+/* Анимация для цветочков */
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(5deg); }
+}
+
+.card::before, .card::after {
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Разная скорость анимации для разных цветочков */
+.card:first-child::before {
+    animation-delay: 0.5s;
+}
+.card:first-child::after {
+    animation-delay: 1s;
+}
+.card:last-child::before {
+    animation-delay: 1.5s;
+}
+.card:last-child::after {
+    animation-delay: 2s;
+}
